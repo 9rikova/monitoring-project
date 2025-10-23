@@ -1,0 +1,9 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  email: MyString
+  last_seen_at: 2025-10-22 21:57:17
+
+two:
+  email: MyString
+  last_seen_at: 2025-10-22 21:57:17
