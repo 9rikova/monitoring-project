@@ -1,1 +1,5 @@
 default:
+  Metrics::UpdateActiveUsersJob:
+    cron: '*/1 * * * *'
+  SeedUsersJob:
+    cron: '*/1 * * * *'
