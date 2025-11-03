@@ -5,7 +5,7 @@ module Metrics
     queue_as :default
 
     def perform
-      Yabeda.payments_and_orders.active_users.set({}, User.where(last_seen_at: 1.day.ago..).count)
+      Yabeda.business.active_users.set({}, User.where(last_seen_at: 1.day.ago..).count)
     end
   end
 end

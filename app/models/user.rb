@@ -4,6 +4,6 @@ class User < ApplicationRecord
   private
 
   def update_metrics
-    Yabeda.payments_and_orders.users_registered_total.increment({}, by: 1)
+    Yabeda.business.users_registered_total.increment({}, by: 1)
   end
 end

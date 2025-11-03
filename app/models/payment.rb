@@ -27,9 +27,9 @@ class Payment < ApplicationRecord
 
   def update_metrics
     if success_status?
-      return Yabeda.payments_and_orders.money_total.increment({ status: :earned }, by: amount_cents) if charge_kind?
+      return Yabeda.business.money_total.increment({ status: :earned }, by: amount_cents) if charge_kind?
 
-      Yabeda.payments_and_orders.money_total.increment({ status: :lost }, by: amount_cents)
+      Yabeda.business.money_total.increment({ status: :lost }, by: amount_cents)
     end
   end
 end

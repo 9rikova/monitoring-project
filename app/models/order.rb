@@ -18,7 +18,7 @@ class Order < ApplicationRecord
     payments.create(kind: :refund, amount_cents: payments.success_status.sum(&:amount_cents).to_i, status: :hold).process
     update(status: :refunded)
 
-    Yabeda.payments_and_orders.orders_total.increment({ status: :refunded })
+    Yabeda.business.orders_total.increment({ status: :refunded })
   end
 
   def cancel
@@ -27,7 +27,7 @@ class Order < ApplicationRecord
     payments.where(kind: :charge, status: :hold).update(status: :canceled)
     update(status: :canceled)
 
-    Yabeda.payments_and_orders.orders_total.increment({ status: :canceled })
+    Yabeda.business.orders_total.increment({ status: :canceled })
   end
 
   def complete
@@ -36,7 +36,7 @@ class Order < ApplicationRecord
     payments.where(kind: :charge, status: :hold).map(&:process)
     update(status: :completed)
 
-    Yabeda.payments_and_orders.orders_total.increment({ status: :completed })
+    Yabeda.business.orders_total.increment({ status: :completed })
   end
 
   private
