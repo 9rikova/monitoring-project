@@ -1,24 +1,31 @@
 # README
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+**Просто учебный проект для изучения метрик**
 
-Things you may want to cover:
+Есть заказы (Orders), платежи (Payments) и юзеры
 
-* Ruby version
+Заказ можно создать, отменить, подтвердить и вернуть
 
-* System dependencies
+Юзеры создаются фоново в крон джобе, для заказов надо дёргать ручки
 
-* Configuration
+После создания заказ переходит в следующий статус через джобу
+Платежи тоже меняют статусы через джобы
 
-* Database creation
+В папке grafana_dashboards лежит дашборд для проекта 
 
-* Database initialization
+Запуск проекта
+```bash
+docker compose up
+```
 
-* How to run the test suite
+Установка k6
+```bash
+brew install k6
+```
 
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+Запуск нагрузочных тестов
+```bash
+k6 run load_tests/cancel_orders_scenario.js
+k6 run load_tests/complete_orders_scenario.js
+k6 run load_tests/refund_orders_scenario.js
+```

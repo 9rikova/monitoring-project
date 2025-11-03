@@ -17,6 +17,8 @@ class Order < ApplicationRecord
 
     payments.create(kind: :refund, amount_cents: payments.success_status.sum(&:amount_cents).to_i, status: :hold).process
     update(status: :refunded)
+
+    Yabeda.business.orders_total.increment({ status: :refunded })
   end
 
   def cancel
@@ -24,6 +26,8 @@ class Order < ApplicationRecord
 
     payments.where(kind: :charge, status: :hold).update(status: :canceled)
     update(status: :canceled)
+
+    Yabeda.business.orders_total.increment({ status: :canceled })
   end
 
   def complete
@@ -31,11 +35,13 @@ class Order < ApplicationRecord
 
     payments.where(kind: :charge, status: :hold).map(&:process)
     update(status: :completed)
+
+    Yabeda.business.orders_total.increment({ status: :completed })
   end
 
   private
 
   def to_in_progress
-    Orders::MoveToInProgressJob.set(wait: 10.seconds).perform_later(self)
+    Orders::MoveToInProgressJob.set(wait: 2.seconds).perform_later(self)
   end
 end
